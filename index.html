@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhruva | DevOps Engineer</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:    #0A0F1E;
+      --card:    #111827;
+      --card2:   #1A2235;
+      --border:  #1E293B;
+      --cyan:    #38BDF8;
+      --cyan-dim:#0284C7;
+      --green:   #22C55E;
+      --amber:   #F59E0B;
+      --red:     #EF4444;
+      --muted:   #64748B;
+      --text:    #CBD5E1;
+      --white:   #F1F5F9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan-dim); border-radius: 10px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      transition: padding .3s;
+    }
+    .nav-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--cyan) !important;
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--white); }
+    .nav-link-custom {
+      color: var(--muted) !important;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 4px 0;
+      position: relative;
+      transition: color .2s;
+    }
+    .nav-link-custom::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width .25s;
+    }
+    .nav-link-custom:hover { color: var(--white) !important; }
+    .nav-link-custom:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 65% 50%, rgba(56,189,248,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: .75rem;
+      color: var(--cyan);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before { content: '$ '; opacity: .5; }
+
+    .hero-name {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .hero-name .accent { color: var(--cyan); }
+
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 1rem 0 1.8rem;
+      font-weight: 400;
+    }
+    .hero-title strong { color: var(--text); font-weight: 600; }
+
+    .terminal-window {
+      background: #0D1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(56,189,248,.05);
+    }
+    .terminal-bar {
+      background: #161B22;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #EF4444; }
+    .dot-y { background: #F59E0B; }
+    .dot-g { background: #22C55E; }
+    .terminal-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .terminal-body {
+      padding: 18px 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: .82rem;
+      line-height: 1.9;
+      min-height: 200px;
+    }
+    .t-prompt { color: var(--green); }
+    .t-cmd { color: var(--white); }
+    .t-out { color: var(--muted); }
+    .t-val { color: var(--cyan); }
+    .cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--cyan);
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 96px 0; }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      height: 100%;
+    }
+    .stat-block { text-align: center; }
+    .stat-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: var(--muted); letter-spacing: .05em; margin-top: .4rem; }
+
+    /* ── PIPELINE ── */
+    .pipeline-section { background: #0D1117; }
+    .pipeline-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 10px 0 20px;
+    }
+    .pipe-step {
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      text-align: center;
+      min-width: 120px;
+      position: relative;
+      transition: border-color .3s, transform .3s;
+      cursor: default;
+    }
+    .pipe-step:hover { border-color: var(--cyan); transform: translateY(-3px); }
+    .pipe-step.active { border-color: var(--green); }
+    .pipe-step.active .pipe-icon { color: var(--green); }
+    .pipe-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; color: var(--muted); transition: color .3s; }
+    .pipe-step:hover .pipe-icon { color: var(--cyan); }
+    .pipe-name { font-size: .72rem; font-weight: 600; color: var(--text); letter-spacing: .04em; }
+    .pipe-arrow {
+      flex: 0 0 auto;
+      color: var(--border);
+      font-size: 1.3rem;
+      padding: 0 6px;
+    }
+
+    /* ── SKILLS ── */
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 5px;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .skill-tag:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(56,189,248,.06); }
+    .skill-tag i { color: var(--cyan); font-size: .9rem; }
+
+    .skill-group-title {
+      font-family: 'Space Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      margin-left: 5px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 2rem 2rem 2rem 1.8rem;
+      margin-bottom: 24px;
+      transition: border-left-color .3s;
+    }
+    .exp-card:hover { border-left-color: var(--green); }
+    .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .exp-company { color: var(--cyan); font-size: .9rem; font-weight: 500; }
+    .exp-date {
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      color: var(--muted);
+    }
+    .exp-bullet {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+    .exp-bullet li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: .9rem;
+    }
+    .exp-bullet li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--green);
+      font-size: .8rem;
+    }
+
+    /* ── PROJECTS ── */
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      height: 100%;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .proj-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,189,248,.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    }
+    .proj-icon {
+      font-size: 2rem;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+    .proj-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+    .proj-desc { font-size: .88rem; color: var(--muted); flex: 1; margin-bottom: 1.2rem; }
+    .proj-tag {
+      display: inline-block;
+      background: rgba(56,189,248,.1);
+      color: var(--cyan);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin: 3px 2px 0;
+    }
+    .proj-links { margin-top: 1.2rem; display: flex; gap: 10px; }
+    .proj-link {
+      font-size: .8rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .2s;
+    }
+    .proj-link:hover { color: var(--cyan); }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 14px;
+      transition: border-color .2s;
+    }
+    .cert-card:hover { border-color: var(--amber); }
+    .cert-badge {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(245,158,11,.12);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber);
+      font-size: 1.3rem;
+    }
+    .cert-name { font-size: .9rem; font-weight: 600; color: var(--white); }
+    .cert-issuer { font-size: .78rem; color: var(--muted); }
+    .cert-year {
+      margin-left: auto;
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: linear-gradient(135deg, #0D1117 0%, #0A0F1E 100%);
+      border-top: 1px solid var(--border);
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+    }
+    .contact-glow {
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(56,189,248,.3) 0%, transparent 70%);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      color: var(--cyan);
+      border: 1px solid rgba(56,189,248,.2);
+    }
+    .btn-primary-custom {
+      background: var(--cyan);
+      color: #0A0F1E;
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .05em;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-primary-custom:hover { opacity: .88; transform: translateY(-2px); color: #0A0F1E; }
+    .btn-ghost-custom {
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: .88rem;
+      letter-spacing: .05em;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 28px;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost-custom:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .social-row { display: flex; gap: 14px; justify-content: center; margin-top: 1.8rem; }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-btn:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(56,189,248,.07); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+    }
+    .footer-text {
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .footer-text .cyan { color: var(--cyan); }
+
+    /* ── UTILITY ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      .hero { padding-top: 100px; }
+      .contact-card { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="nav-brand" href="#hero">dhruva<span>.dev</span></a>
+    <div class="d-flex gap-4 d-none d-md-flex">
+      <a href="#about"    class="nav-link-custom">About</a>
+      <a href="#skills"   class="nav-link-custom">Skills</a>
+      <a href="#experience" class="nav-link-custom">Experience</a>
+      <a href="#projects" class="nav-link-custom">Projects</a>
+      <a href="#contact"  class="nav-link-custom">Contact</a>
+    </div>
+    <a href="mailto:dhruva@example.com" class="btn-primary-custom d-none d-md-inline-block" style="padding:8px 18px;font-size:.8rem;">Hire Me</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <div class="eyebrow fade-in">whoami</div>
+        <h1 class="hero-name fade-in" style="transition-delay:.1s">Hi, I'm<br><span class="accent">Dhruva</span></h1>
+        <p class="hero-title fade-in" style="transition-delay:.2s">
+          <strong>Senior DevOps Engineer</strong> — 5 years building resilient pipelines,<br>
+          automating everything that can be automated.
+        </p>
+        <div class="d-flex gap-3 flex-wrap fade-in" style="transition-delay:.3s">
+          <a href="#projects" class="btn-primary-custom">View Projects</a>
+          <a href="#contact"  class="btn-ghost-custom">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 fade-in" style="transition-delay:.25s">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="terminal-label">bash — dhruva@devops:~</span>
+          </div>
+          <div class="terminal-body" id="terminal-output">
+            <div><span class="t-prompt">dhruva@k8s-master:~$ </span><span class="t-cmd" id="typed-cmd"></span><span class="cursor" id="cursor"></span></div>
+            <div id="term-lines"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-5 fade-in">
+        <div class="section-label">profile</div>
+        <h2 class="section-title">About Me</h2>
+        <div class="divider"></div>
+        <p class="mb-3">I'm a DevOps Engineer with <strong style="color:var(--white)">5 years of hands-on experience</strong> designing and maintaining cloud-native infrastructure, CI/CD systems, and observability platforms at scale.</p>
+        <p class="mb-3">My work sits at the intersection of software development and operations — writing the automation that lets product teams ship confidently, daily.</p>
+        <p>I believe infrastructure should be code, deployments should be boring, and on-call rotations should be quiet.</p>
+      </div>
+      <div class="col-lg-7 fade-in" style="transition-delay:.1s">
+        <div class="about-card mb-3">
+          <div class="row g-4">
+            <div class="col-4">
+              <div class="stat-block">
+                <div class="stat-num">5+</div>
+                <div class="stat-label">Years Experience</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-block">
+                <div class="stat-num">30+</div>
+                <div class="stat-label">Projects Shipped</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-block">
+                <div class="stat-num">99.9%</div>
+                <div class="stat-label">Uptime SLA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="row g-3 text-center">
+            <div class="col-6 col-sm-3">
+              <div style="font-size:1.6rem; color:var(--cyan); margin-bottom:4px;"><i class="bi bi-cloud-fill"></i></div>
+              <div style="font-size:.78rem; color:var(--muted);">Cloud Native</div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div style="font-size:1.6rem; color:var(--green); margin-bottom:4px;"><i class="bi bi-infinity"></i></div>
+              <div style="font-size:.78rem; color:var(--muted);">CI/CD Pipelines</div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div style="font-size:1.6rem; color:var(--amber); margin-bottom:4px;"><i class="bi bi-shield-check-fill"></i></div>
+              <div style="font-size:.78rem; color:var(--muted);">Security (DevSecOps)</div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div style="font-size:1.6rem; color:var(--red); margin-bottom:4px;"><i class="bi bi-graph-up-arrow"></i></div>
+              <div style="font-size:.78rem; color:var(--muted);">Observability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PIPELINE ── -->
+<section class="pipeline-section py-5">
+  <div class="container fade-in">
+    <div class="section-label mb-3">workflow</div>
+    <div class="pipeline-wrap">
+      <div class="pipe-step active">
+        <i class="bi bi-code-slash pipe-icon"></i>
+        <div class="pipe-name">Code</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-arrow-repeat pipe-icon"></i>
+        <div class="pipe-name">Build</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-bug pipe-icon"></i>
+        <div class="pipe-name">Test</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-box-seam pipe-icon"></i>
+        <div class="pipe-name">Package</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-shield-check pipe-icon"></i>
+        <div class="pipe-name">Scan</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-rocket-takeoff pipe-icon"></i>
+        <div class="pipe-name">Deploy</div>
+      </div>
+      <div class="pipe-arrow"><i class="bi bi-chevron-right"></i></div>
+      <div class="pipe-step">
+        <i class="bi bi-activity pipe-icon"></i>
+        <div class="pipe-name">Monitor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label fade-in">tech stack</div>
+    <h2 class="section-title fade-in">Skills & Tools</h2>
+    <div class="divider fade-in"></div>
+
+    <div class="row g-4">
+      <div class="col-md-6 fade-in">
+        <div class="skill-group-title">// Cloud Platforms</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-cloud-fill"></i> AWS</span>
+          <span class="skill-tag"><i class="bi bi-cloud-fill"></i> Azure</span>
+          <span class="skill-tag"><i class="bi bi-cloud-fill"></i> GCP</span>
+        </div>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.05s">
+        <div class="skill-group-title">// Containers & Orchestration</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-box-seam"></i> Docker</span>
+          <span class="skill-tag"><i class="bi bi-diagram-3"></i> Kubernetes</span>
+          <span class="skill-tag"><i class="bi bi-layers"></i> Helm</span>
+          <span class="skill-tag"><i class="bi bi-grid"></i> Istio</span>
+        </div>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.1s">
+        <div class="skill-group-title">// CI/CD</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-git"></i> GitHub Actions</span>
+          <span class="skill-tag"><i class="bi bi-arrow-repeat"></i> Jenkins</span>
+          <span class="skill-tag"><i class="bi bi-infinity"></i> GitLab CI</span>
+          <span class="skill-tag"><i class="bi bi-lightning"></i> ArgoCD</span>
+        </div>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.15s">
+        <div class="skill-group-title">// Infrastructure as Code</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-file-code"></i> Terraform</span>
+          <span class="skill-tag"><i class="bi bi-terminal"></i> Ansible</span>
+          <span class="skill-tag"><i class="bi bi-collection"></i> Pulumi</span>
+        </div>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.2s">
+        <div class="skill-group-title">// Observability</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-graph-up"></i> Prometheus</span>
+          <span class="skill-tag"><i class="bi bi-bar-chart"></i> Grafana</span>
+          <span class="skill-tag"><i class="bi bi-search"></i> ELK Stack</span>
+          <span class="skill-tag"><i class="bi bi-activity"></i> Datadog</span>
+        </div>
+      </div>
+      <div class="col-md-6 fade-in" style="transition-delay:.25s">
+        <div class="skill-group-title">// Languages & Scripting</div>
+        <div>
+          <span class="skill-tag"><i class="bi bi-terminal-fill"></i> Bash</span>
+          <span class="skill-tag"><i class="bi bi-filetype-py"></i> Python</span>
+          <span class="skill-tag"><i class="bi bi-code-square"></i> Go</span>
+          <span class="skill-tag"><i class="bi bi-file-earmark-code"></i> YAML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience" style="background:#0D1117">
+  <div class="container">
+    <div class="section-label fade-in">career</div>
+    <h2 class="section-title fade-in">Experience</h2>
+    <div class="divider fade-in"></div>
+
+    <div class="col-lg-9">
+      <div class="exp-card fade-in">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+          <div>
+            <div class="exp-role">Senior DevOps Engineer</div>
+            <div class="exp-company">TechNova Solutions</div>
+          </div>
+          <span class="exp-date">2022 – Present</span>
+        </div>
+        <ul class="exp-bullet">
+          <li>Architected a multi-cluster Kubernetes platform on AWS EKS serving 200+ microservices with 99.98% uptime.</li>
+          <li>Reduced deployment time from 45 min to under 8 min by rebuilding CI/CD pipelines in GitHub Actions with parallel execution.</li>
+          <li>Implemented GitOps workflow using ArgoCD, enabling automated rollbacks and drift detection.</li>
+          <li>Led FinOps initiative that cut cloud spend by 34% through right-sizing and reserved instance planning.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card fade-in" style="transition-delay:.1s">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+          <div>
+            <div class="exp-role">DevOps Engineer</div>
+            <div class="exp-company">InfraStack Systems</div>
+          </div>
+          <span class="exp-date">2020 – 2022</span>
+        </div>
+        <ul class="exp-bullet">
+          <li>Migrated on-premise infrastructure to Azure using Terraform, cutting provisioning time from days to minutes.</li>
+          <li>Built centralized observability stack (Prometheus + Grafana + Loki) adopted by 6 development teams.</li>
+          <li>Automated config management across 150+ servers using Ansible playbooks and dynamic inventories.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card fade-in" style="transition-delay:.2s">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+          <div>
+            <div class="exp-role">Junior DevOps / SRE Trainee</div>
+            <div class="exp-company">Cloudbridge Technologies</div>
+          </div>
+          <span class="exp-date">2019 – 2020</span>
+        </div>
+        <ul class="exp-bullet">
+          <li>Supported containerization of legacy Java apps to Docker, setting the foundation for Kubernetes adoption.</li>
+          <li>Wrote Bash automation scripts that eliminated 8+ hours of manual weekly ops work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label fade-in">portfolio</div>
+    <h2 class="section-title fade-in">Projects</h2>
+    <div class="divider fade-in"></div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 fade-in">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-diagram-3-fill"></i></div>
+          <div class="proj-title">K8s Multi-Tenant Platform</div>
+          <div class="proj-desc">Designed a production-grade multi-tenant Kubernetes platform with namespace isolation, resource quotas, RBAC, and network policies for 15 teams.</div>
+          <div>
+            <span class="proj-tag">Kubernetes</span>
+            <span class="proj-tag">Terraform</span>
+            <span class="proj-tag">ArgoCD</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+            <a href="#" class="proj-link"><i class="bi bi-box-arrow-up-right"></i> Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-in" style="transition-delay:.08s">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-activity"></i></div>
+          <div class="proj-title">Observability Stack</div>
+          <div class="proj-desc">Full-stack monitoring solution: Prometheus metrics, Grafana dashboards, Loki logs, and Tempo traces with automated alerting to PagerDuty and Slack.</div>
+          <div>
+            <span class="proj-tag">Prometheus</span>
+            <span class="proj-tag">Grafana</span>
+            <span class="proj-tag">Loki</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-in" style="transition-delay:.16s">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <div class="proj-title">DevSecOps Pipeline</div>
+          <div class="proj-desc">Shifted security left by embedding Trivy, SonarQube, and OWASP ZAP scans into GitHub Actions. Zero critical CVEs shipped to production in 18 months.</div>
+          <div>
+            <span class="proj-tag">GitHub Actions</span>
+            <span class="proj-tag">Trivy</span>
+            <span class="proj-tag">SonarQube</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-in" style="transition-delay:.24s">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+          <div class="proj-title">Terraform Module Library</div>
+          <div class="proj-desc">Open-sourced reusable Terraform modules for AWS (VPC, EKS, RDS, S3) with Terratest coverage and automated docs via terraform-docs.</div>
+          <div>
+            <span class="proj-tag">Terraform</span>
+            <span class="proj-tag">AWS</span>
+            <span class="proj-tag">Terratest</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-in" style="transition-delay:.32s">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-robot"></i></div>
+          <div class="proj-title">SRE Runbook Automation</div>
+          <div class="proj-desc">Python-based automation that resolves 70% of common alerts autonomously — pod restarts, disk cleanup, and cache flushes — cutting MTTR from 30 min to under 3 min.</div>
+          <div>
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">PagerDuty</span>
+            <span class="proj-tag">Kubernetes</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 fade-in" style="transition-delay:.4s">
+        <div class="proj-card">
+          <div class="proj-icon"><i class="bi bi-currency-dollar"></i></div>
+          <div class="proj-title">Cloud Cost Optimizer</div>
+          <div class="proj-desc">Automated FinOps tool that identifies idle resources, rightsizes instances, and generates savings reports — saved $120K/year across three AWS accounts.</div>
+          <div>
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">AWS Cost Explorer</span>
+            <span class="proj-tag">Lambda</span>
+          </div>
+          <div class="proj-links">
+            <a href="#" class="proj-link"><i class="bi bi-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section style="background:#0D1117; padding:80px 0">
+  <div class="container">
+    <div class="section-label fade-in">credentials</div>
+    <h2 class="section-title fade-in">Certifications</h2>
+    <div class="divider fade-in"></div>
+    <div class="col-lg-8">
+      <div class="cert-card fade-in">
+        <div class="cert-badge"><i class="bi bi-award-fill"></i></div>
+        <div>
+          <div class="cert-name">AWS Certified DevOps Engineer – Professional</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+        <div class="cert-year">2023</div>
+      </div>
+      <div class="cert-card fade-in" style="transition-delay:.08s">
+        <div class="cert-badge"><i class="bi bi-award-fill"></i></div>
+        <div>
+          <div class="cert-name">Certified Kubernetes Administrator (CKA)</div>
+          <div class="cert-issuer">Cloud Native Computing Foundation</div>
+        </div>
+        <div class="cert-year">2022</div>
+      </div>
+      <div class="cert-card fade-in" style="transition-delay:.16s">
+        <div class="cert-badge"><i class="bi bi-award-fill"></i></div>
+        <div>
+          <div class="cert-name">HashiCorp Certified: Terraform Associate</div>
+          <div class="cert-issuer">HashiCorp</div>
+        </div>
+        <div class="cert-year">2022</div>
+      </div>
+      <div class="cert-card fade-in" style="transition-delay:.24s">
+        <div class="cert-badge"><i class="bi bi-award-fill"></i></div>
+        <div>
+          <div class="cert-name">Microsoft Azure Administrator (AZ-104)</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+        <div class="cert-year">2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 fade-in">
+        <div class="contact-card">
+          <div class="contact-glow"><i class="bi bi-envelope-fill"></i></div>
+          <div class="section-label mb-2">contact</div>
+          <h2 class="section-title mb-2">Let's Build Together</h2>
+          <p class="mb-4" style="color:var(--muted); max-width:480px; margin:0 auto 1.5rem;">Open to senior DevOps, SRE, and platform engineering roles. Also happy to collaborate on open-source infrastructure tooling.</p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="mailto:dhruva@example.com" class="btn-primary-custom"><i class="bi bi-envelope me-2"></i>Send Email</a>
+            <a href="#" class="btn-ghost-custom"><i class="bi bi-file-earmark-person me-2"></i>Download CV</a>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-btn" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" title="Dev.to"><i class="bi bi-terminal"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <p class="footer-text">
+      <span class="cyan">dhruva</span>.dev &nbsp;·&nbsp; Designed & built with ♥ &nbsp;·&nbsp; 2024
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ── SCROLL FADE ── */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+/* ── TERMINAL TYPING ── */
+const sequences = [
+  {
+    cmd: 'kubectl get nodes -o wide',
+    lines: [
+      '<span class="t-out">NAME                STATUS   ROLES    AGE   VERSION</span>',
+      '<span class="t-val">ip-10-0-1-42</span><span class="t-out">        Ready    master   61d   v1.29.3</span>',
+      '<span class="t-val">ip-10-0-2-15</span><span class="t-out">        Ready    worker   61d   v1.29.3</span>',
+      '<span class="t-val">ip-10-0-3-77</span><span class="t-out">        Ready    worker   61d   v1.29.3</span>',
+    ]
+  },
+  {
+    cmd: 'terraform plan -out=tfplan',
+    lines: [
+      '<span class="t-out">Refreshing state... done.</span>',
+      '<span class="t-val">Plan:</span><span class="t-out"> 3 to add, 1 to change, 0 to destroy.</span>',
+      '<span class="t-out">─────────────────────────────────────</span>',
+      '<span class="t-out">Saved the plan to:</span> <span class="t-val">tfplan</span>',
+    ]
+  },
+  {
+    cmd: 'helm upgrade --install app ./charts/app',
+    lines: [
+      '<span class="t-out">Release "app" has been upgraded.</span>',
+      '<span class="t-val">STATUS:</span><span class="t-out"> deployed</span>',
+      '<span class="t-val">REVISION:</span><span class="t-out"> 14</span>',
+      '<span class="t-out">✔ Deployment rollout complete.</span>',
+    ]
+  }
+];
+
+let seqIdx = 0;
+
+async function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function runTerminal() {
+  while (true) {
+    const seq = sequences[seqIdx % sequences.length];
+    seqIdx++;
+    const cmdEl   = document.getElementById('typed-cmd');
+    const linesEl = document.getElementById('term-lines');
+    const cursor  = document.getElementById('cursor');
+
+    linesEl.innerHTML = '';
+    cmdEl.textContent = '';
+    cursor.style.display = 'inline-block';
+
+    // Type command
+    for (let ch of seq.cmd) {
+      cmdEl.textContent += ch;
+      await sleep(38 + Math.random() * 30);
+    }
+    await sleep(320);
+    cursor.style.display = 'none';
+
+    // Print output lines
+    for (let line of seq.lines) {
+      await sleep(120);
+      const div = document.createElement('div');
+      div.innerHTML = line;
+      div.style.opacity = '0';
+      div.style.transition = 'opacity .25s';
+      linesEl.appendChild(div);
+      requestAnimationFrame(() => div.style.opacity = '1');
+    }
+
+    await sleep(2800);
+
+    // Fade out & clear
+    linesEl.style.opacity = '0';
+    cmdEl.style.opacity   = '0';
+    await sleep(400);
+    linesEl.innerHTML = '';
+    cmdEl.textContent = '';
+    linesEl.style.opacity = '1';
+    cmdEl.style.opacity   = '1';
+    cursor.style.display  = 'inline-block';
+
+    await sleep(200);
+  }
+}
+
+runTerminal();
+
+/* ── PIPELINE STEP ANIMATION ── */
+const pipeSteps = document.querySelectorAll('.pipe-step');
+let activeStep = 0;
+function pipelineTick() {
+  pipeSteps.forEach(s => s.classList.remove('active'));
+  pipeSteps[activeStep].classList.add('active');
+  activeStep = (activeStep + 1) % pipeSteps.length;
+}
+pipelineTick();
+setInterval(pipelineTick, 900);
+</script>
+</body>
+</html>
